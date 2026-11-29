@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Maghraby — Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system and retail POS system — Node.js, Express, SQLite, Socket.IO, offline-first.">
+<style>
+  :root {
+    --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
+    --muted:#9aa7b8; --amber:#f5b942; --teal:#2dd4bf; --line:#232c3d;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; }
+  a { color:var(--amber); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { padding:20px 0; border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; }
+  nav .logo { font-weight:700; color:var(--text); font-size:1.05rem; }
+  nav .logo span { color:var(--amber); }
+  nav .links a { color:var(--muted); margin-left:22px; font-size:.95rem; }
+  nav .links a:hover { color:var(--text); }
+  header.hero { padding:72px 0 48px; text-align:center; }
+  header.hero h1 { font-size:2.6rem; line-height:1.15; margin-bottom:10px; }
+  header.hero h1 span { color:var(--amber); }
+  header.hero h2 { font-size:1.25rem; font-weight:600; color:var(--teal); margin-bottom:14px; }
+  header.hero p { color:var(--muted); max-width:640px; margin:0 auto 10px; font-size:1.05rem; }
+  header.hero p.note { font-size:.95rem; }
+  .cta { margin-top:26px; }
+  .cta a { display:inline-block; padding:11px 22px; border-radius:8px; font-weight:600;
+    margin:0 6px; border:1px solid var(--amber); }
+  .cta a.primary { background:var(--amber); color:#111; }
+  .cta a.primary:hover { text-decoration:none; background:#ffc95e; }
+  .cta a.ghost { color:var(--amber); }
+  .cta a.ghost:hover { text-decoration:none; background:rgba(245,185,66,.08); }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  section h2 { font-size:1.5rem; margin-bottom:6px; }
+  section p.sub { color:var(--muted); margin-bottom:24px; }
+  .project { background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:28px; margin-bottom:28px; }
+  .project h3 { font-size:1.35rem; margin-bottom:2px; }
+  .project h3 .ar { color:var(--amber); }
+  .project .meta { color:var(--teal); font-size:.88rem; margin-bottom:12px; }
+  .project p.desc { color:var(--muted); margin-bottom:16px; max-width:760px; }
+  .project h4 { font-size:.95rem; color:var(--text); margin:18px 0 8px; }
+  .features { list-style:none; }
+  .features li { padding:4px 0 4px 22px; position:relative; color:var(--muted); }
+  .features li::before { content:"›"; position:absolute; left:6px; color:var(--amber);
+    font-weight:700; }
+  .features li strong { color:var(--text); font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+  .chip { background:var(--panel2); border:1px solid var(--line); border-radius:999px;
+    padding:5px 13px; font-size:.85rem; color:var(--text); }
+  .run { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; margin-top:14px; overflow-x:auto; }
+  .run pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.85rem; line-height:1.55; color:#c8d3e0; white-space:pre; }
+  .run pre .c { color:#6b7a8d; }
+  .btn { display:inline-block; margin-top:16px; padding:9px 18px; border:1px solid var(--amber);
+    border-radius:8px; color:var(--amber); font-size:.92rem; font-weight:600; }
+  .btn:hover { background:var(--amber); color:#111; text-decoration:none; }
+  .note { margin-top:14px; font-size:.9rem; color:var(--muted);
+    border-left:3px solid var(--teal); padding-left:12px; }
+  .note code { color:var(--text); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em; }
+  .demo-logins { margin-top:12px; font-size:.92rem; color:var(--muted); }
+  .demo-logins code { color:var(--text); font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.88em; background:var(--panel2); border:1px solid var(--line);
+    border-radius:5px; padding:1px 6px; }
+  .skill-chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .skill-chips .chip { padding:8px 16px; font-size:.92rem; }
+  .contact { text-align:center; }
+  .contact p { color:var(--muted); margin-bottom:14px; }
+  .contact .mail { font-size:1.15rem; }
+  footer { border-top:1px solid var(--line); padding:24px 0 40px; text-align:center;
+    color:var(--muted); font-size:.85rem; }
+  @media (max-width:600px){
+    header.hero h1 { font-size:1.9rem; }
+    .project { padding:20px; }
+    nav .links a { margin-left:14px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Ahmed <span>Maghraby</span></a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Ahmed <span>Maghraby</span></h1>
+    <h2>Full-Stack Developer</h2>
+    <p>Building complete, runnable web applications with Node.js, Express, SQLite and Socket.IO — offline-first, tested, and ready to deploy.</p>
+    <p class="note">Background in video editing and motion graphics; now focused on full-stack development.</p>
+    <div class="cta">
+      <a class="primary" href="#projects">View Projects</a>
+      <a class="ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured Projects</h2>
+    <p class="sub">Two complete full-stack systems — designed, built, tested and verified end to end.</p>
+
+    <article class="project">
+      <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO &middot; 20/20 automated checks</div>
+      <p class="desc">A complete ordering system for an Egyptian restaurant with an Arabic RTL interface. Customers browse a categorized menu, build a cart, place an order and track it live from pending to delivered — while the kitchen manages orders and delivery analytics from an admin dashboard.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">Socket.IO</span><span class="chip">REST API</span><span class="chip">Vanilla JS</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Offline-first cart:</strong> the cart lives in localStorage; orders placed with no connection are queued in an outbox and sync automatically when the connection returns.</li>
+        <li><strong>Idempotency keys:</strong> a dropped connection can never create a duplicate order — retries return the original order.</li>
+        <li><strong>Live order tracking:</strong> one Socket.IO room per order, so status updates reach exactly the customer watching it; the admin room sees every order instantly.</li>
+        <li><strong>Honest money:</strong> all prices in integer cents, totals computed server-side from database prices — the client never decides what an order costs.</li>
+        <li><strong>Delivery analytics:</strong> revenue, on-time delivery rate and late orders, with a 45-minute SLA derived from the status-history table.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system.git
+cd restaurant-ordering-system
+npm install
+npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
+npm run verify   <span class="c"># 20 automated checks</span></pre></div>
+
+      <p class="note">Both projects serve on port 3000 by default. To run them side by side, start the second one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Retail POS System</h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO &middot; 31/31 automated checks</div>
+      <p class="desc">A complete point-of-sale system for a small retail shop with an Arabic RTL interface. Cashiers scan barcodes, build invoices and take cash or card payments; managers control products, approve returns, close shifts and read profit reports. The system works fully offline and syncs automatically when the connection returns.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">Socket.IO</span><span class="chip">IndexedDB</span><span class="chip">RBAC</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Barcode scanning:</strong> a USB scanner acts as a keyboard wedge — scan, and the product is in the cart with a change calculator for cash payments.</li>
+        <li><strong>Returns with manager approval:</strong> a return restores stock and records the refund only after a manager approves it; it can never exceed the sold quantity.</li>
+        <li><strong>Shift close with cash reconciliation:</strong> expected cash is derived from opening cash + cash sales − refunds, and the difference against counted cash is recorded, never absorbed.</li>
+        <li><strong>Role-based access control:</strong> 10 permission codes in the database, enforced server-side on every endpoint — cashier (sell + returns) vs manager (everything).</li>
+        <li><strong>Offline-first sync:</strong> the product catalog is cached in IndexedDB and sales are queued in an outbox; the bulk sync endpoint reports per-item created / deduped / error, and every stock change is written to an audit trail.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/pos-system.git
+cd pos-system
+npm install
+npm start   <span class="c"># → http://localhost:3000 (POS) · /manage (products / returns / shifts / reports)</span>
+npm run verify   <span class="c"># 31 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): manager <code>manager / 1234</code> &middot; cashier <code>cashier / 0000</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/pos-system" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">What I use to build and ship these systems.</p>
+    <div class="skill-chips">
+      <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+      <span class="chip">Socket.IO</span><span class="chip">REST APIs</span><span class="chip">Offline-first sync</span>
+      <span class="chip">RBAC</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span>
+      <span class="chip">Git / GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let&rsquo;s work together</h2>
+    <p>Available for freelance projects on Upwork, Freelancer &amp; Khamsat.</p>
+    <p class="mail"><a href="mailto:ahmedmaghrabyelgendy@gmail.com">ahmedmaghrabyelgendy@gmail.com</a></p>
+    <p><a href="https://github.com/ahmedmaghrabyelgendy" target="_blank" rel="noopener">github.com/ahmedmaghrabyelgendy</a></p>
+  </div>
+</section>
+
+<footer>&copy; 2026 Ahmed Maghraby. All projects are original work.</footer>
+
+</body>
+</html>

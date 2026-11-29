@@ -1,0 +1,36 @@
+# Portfolio — Ahmed Maghraby
+
+Single-page portfolio site for Ahmed Maghraby, full-stack developer.
+It presents two complete, runnable full-stack projects:
+
+1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
+   (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
+   tracking, admin dashboard with delivery analytics.
+   Repo: https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system
+2. **Retail POS System** — point-of-sale for a small retail shop
+   (Node.js + Express + SQLite + Socket.IO), barcode scanning, invoices,
+   returns with manager approval, shift close with cash reconciliation,
+   profit reports, offline-first sync, role-based access control.
+   Repo: https://github.com/ahmedmaghrabyelgendy/pos-system
+
+The site is a single self-contained file, `docs/index.html` — inline CSS,
+no external dependencies except system fonts.
+
+## Enable GitHub Pages
+
+1. Push this repo to GitHub (branch `main`).
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+4. Select branch `main` and folder **`/docs`**, then **Save**.
+5. The site will be live at
+   `https://ahmedmaghrabyelgendy.github.io/portfolio/` (the repo must be
+   public for Pages on a free GitHub account).
+
+## Local preview
+
+Open `docs/index.html` directly in a browser, or serve it:
+
+```bash
+cd docs
+python3 -m http.server 8080   # → http://localhost:8080
+```
