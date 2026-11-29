@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents two complete, runnable full-stack projects:
+It presents three complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -12,6 +12,12 @@ It presents two complete, runnable full-stack projects:
    returns with manager approval, shift close with cash reconciliation,
    profit reports, offline-first sync, role-based access control.
    Repo: https://github.com/ahmedmaghrabyelgendy/pos-system
+3. **Home-Services Marketplace «خدماتي»** — two-sided marketplace connecting
+   customers with home-service providers (Node.js + Express + SQLite +
+   Socket.IO + Leaflet), smart matching by rating/distance/history, quotes
+   and bookings, escrow milestone payments, automatic 15% platform
+   commission, disputes that freeze payments, live negotiation chat.
+   Repo: https://github.com/ahmedmaghrabyelgendy/home-services-marketplace
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.
