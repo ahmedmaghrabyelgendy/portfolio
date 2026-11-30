@@ -67,6 +67,14 @@ It presents ten complete, runnable full-stack projects:
     and overtime policies, offline sync with idempotency, leave and
     correction approvals, payroll-ready .xlsx + Arabic PDF reports.
     Repo: https://github.com/ahmedmaghrabyelgendy/hr-attendance
+11. **Mini Food Delivery for One City «ميني فود ديليفري لمدينة واحدة»** —
+    food-delivery platform for one city (Node.js + Express + SQLite +
+    Socket.IO + Leaflet), 5 delivery zones, auto-dispatch to the nearest
+    available in-zone driver (60s accept timeout + reassignment), ETA from
+    haversine legs at 25 km/h + prep time, surge pricing on the delivery
+    fee only, live tracking via Socket.IO order rooms, one rating per
+    delivered order.
+    Repo: https://github.com/ahmedmaghrabyelgendy/food-delivery
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.

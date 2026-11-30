@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Ten complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Eleven complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All ten projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All eleven projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -423,6 +423,37 @@ npm run verify   <span class="c"># 58 automated checks</span></pre></div>
       <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; manager <code>manager / 2222</code> &middot; employee <code>employee / 1111</code></p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/hr-attendance" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Mini Food Delivery for One City <span class="ar">«ميني فود ديليفري لمدينة واحدة»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO + Leaflet &middot; 62/62 automated checks</div>
+      <p class="desc">A food-delivery platform for a single city (Cairo): restaurant menus, cart and orders, automatic dispatch of orders to drivers, live driver tracking on a map, and order ratings — with the city divided into delivery zones and dynamic surge pricing at peak hours.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">REST API</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Auto-dispatch:</strong> when an order is placed the server assigns the nearest available driver in the same zone; if none is available the order stays queued and retries every 30 seconds, and a driver has 60 seconds to accept before the order is offered to the next driver.</li>
+        <li><strong>Accurate ETA:</strong> driver-to-restaurant and restaurant-to-customer distances (haversine) at a 25 km/h city speed plus the restaurant&rsquo;s preparation time — recomputed on every driver location heartbeat.</li>
+        <li><strong>Surge pricing:</strong> per-zone peak windows multiply the delivery fee only, never the food — the multiplier and the fee breakdown are shown to the customer before confirming the order.</li>
+        <li><strong>Live tracking:</strong> Socket.IO rooms per order broadcast status changes and driver positions in real time, with ownership-checked joins so a customer only ever sees their own order.</li>
+        <li><strong>Zones &amp; ratings:</strong> the delivery address must fall inside a delivery zone or the order is rejected with a clear message; one rating per delivered order, updating the restaurant&rsquo;s and the driver&rsquo;s averages.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/food-delivery.git
+cd food-delivery
+npm install
+npm start   <span class="c"># → http://localhost:3000 (order) · /driver (driver app) · /manage (admin)</span>
+npm run verify   <span class="c"># 62 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; restaurant <code>restaurant / 2222</code> &middot; driver <code>driver / 3333</code> &middot; customer <code>customer / 1111</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/food-delivery" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </section>
