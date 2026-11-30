@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal and inventory system — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal, inventory system and e-learning platform — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
 <style>
   :root {
     --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Six complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Seven complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All six projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All seven projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -299,6 +299,37 @@ npm run verify   <span class="c"># 42 automated checks</span></pre></div>
       <p class="demo-logins">Demo logins (demo only): storekeeper <code>storekeeper / 1111</code> &middot; supervisor <code>supervisor / 2222</code> &middot; manager <code>manager / 1234</code></p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/inventory-system" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Mini E-Learning Platform <span class="ar">«منصة تعليم إلكتروني مصغرة»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + pdfkit &middot; 88/88 automated checks</div>
+      <p class="desc">An Arabic courses platform with student / teacher / admin roles: video lessons behind signed expiring playback links, per-lesson progress tracking, auto-graded quizzes, digital certificates with verification codes, and a Q&amp;A forum inside each course.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">REST API</span><span class="chip">pdfkit</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Signed video streaming:</strong> every lesson plays through a short-lived HMAC token (10 minutes) issued per enrolled student — the direct video URL is never exposed, and forged or expired tokens are rejected.</li>
+        <li><strong>Per-lesson progress:</strong> throttled playback heartbeats plus a &laquo;lesson complete&raquo; action; a lesson counts complete at 90% watched, and course progress drives completion.</li>
+        <li><strong>Quizzes &amp; certificates:</strong> multiple-choice quizzes auto-graded with a 70% pass mark; an Arabic certificate PDF (pdfkit) is issued only when the course is complete and the quiz is passed, with a unique verification code.</li>
+        <li><strong>Payments ledger:</strong> paid courses create a payment row (pending &rarr; paid via a provider stub) and enrollment activates only when paid; free courses enroll immediately. Paymob / Fawry documented as the production path.</li>
+        <li><strong>Course forum:</strong> Q&amp;A threads per course, visible only to enrolled students and the teacher, who marks the accepted answer.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/elearning-platform.git
+cd elearning-platform
+npm install
+npm start   <span class="c"># → http://localhost:3000 (catalog) · /manage (teacher / admin)</span>
+npm run verify   <span class="c"># 88 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): student <code>student / 1111</code> &middot; teacher <code>teacher / 2222</code> &middot; admin <code>admin / 1234</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/elearning-platform" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </section>

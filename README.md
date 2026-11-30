@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents six complete, runnable full-stack projects:
+It presents seven complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -38,6 +38,14 @@ It presents six complete, runnable full-stack projects:
    alerts, ABC analysis, demand forecasting from a 30-day moving
    average.
    Repo: https://github.com/ahmedmaghrabyelgendy/inventory-system
+7. **Mini E-Learning Platform «منصة تعليم إلكتروني مصغرة»** —
+   Arabic courses platform (Node.js + Express + SQLite + pdfkit),
+   student/teacher/admin roles, video lessons behind signed
+   expiring playback links (HMAC), per-lesson progress tracking,
+   auto-graded quizzes, digital certificates with verification
+   codes, course Q&A forum, payments ledger (Paymob/Fawry as the
+   production path).
+   Repo: https://github.com/ahmedmaghrabyelgendy/elearning-platform
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.
