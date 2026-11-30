@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal, inventory system, e-learning platform and news aggregator — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal, inventory system, e-learning platform, news aggregator and Arabic OCR for invoices — Node.js, Express, SQLite, Socket.IO, pdfkit, Tesseract.js, offline-first.">
 <style>
   :root {
     --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Eight complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Nine complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All eight projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All nine projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -362,6 +362,37 @@ npm run verify   <span class="c"># 76 automated checks</span></pre></div>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/news-aggregator" target="_blank" rel="noopener">View on GitHub</a>
     </article>
+
+    <article class="project">
+      <h3>Arabic OCR for Invoices &amp; Receipts <span class="ar">«نظام OCR عربي للفواتير والإيصالات»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Tesseract.js &middot; 90/90 automated checks</div>
+      <p class="desc">An Arabic OCR system that turns invoice and receipt photos into structured data. Upload an image and the system reads the Arabic text, extracts vendor, date, line items and total, validates the total against the sum of items, flags mismatches for human review, and exports everything to CSV or real Excel — with a full audit trail of every correction.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">Tesseract.js</span><span class="chip">ExcelJS</span><span class="chip">REST API</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Arabic OCR with two-scale recognition:</strong> every image is read at 1&times; and 2&times; and the results merged by internal consistency — because Tesseract misreads Arabic digits and item names at a single scale.</li>
+        <li><strong>Arabic-aware parsing:</strong> Arabic-Indic digits converted to Western digits, dates in Arabic month names and DD/MM/YYYY, line items (name + quantity + price), totals taken from the الإجمالي line.</li>
+        <li><strong>Validation rules:</strong> the total must equal the sum of items (&plusmn;1 EGP), every item needs a valid quantity and price, the date must parse and not be in the future, and the vendor must be present — any failure lands the invoice in &laquo;needs review&raquo; with a clear message.</li>
+        <li><strong>Correction loop with audit:</strong> edit any field or item in the UI; every edit is logged (who, what, when) and the validation rules re-run automatically until the invoice verifies.</li>
+        <li><strong>Exports &amp; dashboard:</strong> CSV export per invoice and real .xlsx (ExcelJS) for filtered lists, plus a dashboard with counts by status and category.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices.git
+cd arabic-ocr-invoices
+npm install
+npm start   <span class="c"># → http://localhost:3000 (upload + invoices) · /manage (dashboard)</span>
+npm run verify   <span class="c"># 90 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; user <code>user / 1111</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
   </div>
 </section>
 
@@ -372,7 +403,7 @@ npm run verify   <span class="c"># 76 automated checks</span></pre></div>
     <div class="skill-chips">
       <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
       <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">pdfkit</span>
-      <span class="chip">REST APIs</span><span class="chip">Offline-first sync</span>
+      <span class="chip">Tesseract.js</span><span class="chip">REST APIs</span><span class="chip">Offline-first sync</span>
       <span class="chip">RBAC</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span>
       <span class="chip">Git / GitHub</span>
     </div>

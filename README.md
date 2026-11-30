@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents eight complete, runnable full-stack projects:
+It presents nine complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -53,6 +53,14 @@ It presents eight complete, runnable full-stack projects:
    classification, in-memory LRU cache, recommendations from
    reading behaviour, bookmarks.
    Repo: https://github.com/ahmedmaghrabyelgendy/news-aggregator
+9. **Arabic OCR for Invoices & Receipts «نظام OCR عربي للفواتير
+   والإيصالات»** — Arabic OCR system (Node.js + Express + SQLite +
+   Tesseract.js), upload an invoice/receipt image, OCR + Arabic-aware
+   parsing (Arabic-Indic digits, Arabic month dates, line items),
+   validation rules (total = sum of items ±1 EGP, qty/price/date/vendor
+   checks), correction loop with a full audit trail, CSV + real .xlsx
+   export (ExcelJS), dashboard by status and category.
+   Repo: https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.
