@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents three complete, runnable full-stack projects:
+It presents four complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -18,6 +18,12 @@ It presents three complete, runnable full-stack projects:
    and bookings, escrow milestone payments, automatic 15% platform
    commission, disputes that freeze payments, live negotiation chat.
    Repo: https://github.com/ahmedmaghrabyelgendy/home-services-marketplace
+4. **Clinic Appointment Booking «عيادة النور»** — booking system for a
+   small Egyptian clinic (Node.js + Express + SQLite + pdfkit), real
+   available slots, no double-booking (transaction + overlap check +
+   idempotency key), Arabic prescription PDFs, reminder pipeline,
+   visit records and medical history, ledger-only payments.
+   Repo: https://github.com/ahmedmaghrabyelgendy/clinic-appointments
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.

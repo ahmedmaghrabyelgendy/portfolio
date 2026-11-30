@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system and home-services marketplace — Node.js, Express, SQLite, Socket.IO, offline-first.">
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace and clinic appointment booking — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
 <style>
   :root {
     --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Three complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Four complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All three projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All four projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -207,6 +207,37 @@ npm run verify   <span class="c"># 42 automated checks</span></pre></div>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/home-services-marketplace" target="_blank" rel="noopener">View on GitHub</a>
     </article>
+
+    <article class="project">
+      <h3>Clinic Appointment Booking <span class="ar">«عيادة النور»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + pdfkit &middot; 31/31 automated checks</div>
+      <p class="desc">A complete appointment booking system for a small Egyptian clinic with an Arabic RTL interface. Patients pick a doctor, see real available slots and book; doctors confirm visits and issue Arabic prescription PDFs; the admin sees today&rsquo;s calendar, revenue and reminders.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">pdfkit</span><span class="chip">REST API</span><span class="chip">Vanilla JS</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>No double-booking:</strong> a BEGIN IMMEDIATE transaction + overlap check (409) + idempotency key — a simultaneous race test proves exactly one of two bookings for the same slot succeeds.</li>
+        <li><strong>Arabic prescription PDF:</strong> pdfkit with word-by-word shaping and an embedded Noto Naskh font, verified rendered with correctly connected Arabic.</li>
+        <li><strong>Reminder pipeline:</strong> reminders 24h and 1h before each appointment, sent by a run-due sweep — stub provider, no real SMS claimed.</li>
+        <li><strong>Ledger-only payments:</strong> every appointment is paid, unpaid, or pay-at-visit — no real gateway, a ledger with a clear status per appointment.</li>
+        <li><strong>Visit records &amp; medical history:</strong> each visit stores diagnosis and notes, and every patient keeps a medical history across visits.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/clinic-appointments.git
+cd clinic-appointments
+npm install
+npm start   <span class="c"># → http://localhost:3000 (booking) · /manage (admin / doctor)</span>
+npm run verify   <span class="c"># 31 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; doctor <code>doctor / 2222</code> &middot; patient <code>patient / 1111</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/clinic-appointments" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
   </div>
 </section>
 
@@ -216,7 +247,8 @@ npm run verify   <span class="c"># 42 automated checks</span></pre></div>
     <p class="sub">What I use to build and ship these systems.</p>
     <div class="skill-chips">
       <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-      <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">REST APIs</span><span class="chip">Offline-first sync</span>
+      <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">pdfkit</span>
+      <span class="chip">REST APIs</span><span class="chip">Offline-first sync</span>
       <span class="chip">RBAC</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span>
       <span class="chip">Git / GitHub</span>
     </div>
