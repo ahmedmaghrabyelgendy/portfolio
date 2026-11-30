@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents nine complete, runnable full-stack projects:
+It presents ten complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -61,6 +61,12 @@ It presents nine complete, runnable full-stack projects:
    checks), correction loop with a full audit trail, CSV + real .xlsx
    export (ExcelJS), dashboard by status and category.
    Repo: https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices
+10. **HR Attendance with GPS Geofencing «نظام حضور وانصراف بالموبايل
+    مع GPS»** — mobile attendance system (Node.js + Express + SQLite),
+    server-side geofence check on every check-in/out, shift-based late
+    and overtime policies, offline sync with idempotency, leave and
+    correction approvals, payroll-ready .xlsx + Arabic PDF reports.
+    Repo: https://github.com/ahmedmaghrabyelgendy/hr-attendance
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.

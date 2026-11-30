@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Nine complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Ten complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All nine projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All ten projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -392,6 +392,37 @@ npm run verify   <span class="c"># 90 automated checks</span></pre></div>
       <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; user <code>user / 1111</code></p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>HR Attendance with GPS Geofencing <span class="ar">«نظام حضور وانصراف بالموبايل مع GPS»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Geolocation &middot; 58/58 automated checks</div>
+      <p class="desc">A mobile attendance system that records employee check-in and check-out by geographic location. The server verifies every check-in against the branch geofence (haversine), computes late and overtime minutes from shift policies, syncs offline check-ins when the connection returns, and exports payroll-ready Excel and Arabic PDF reports — with leave requests and record corrections approved by a manager.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">Geolocation</span><span class="chip">ExcelJS</span><span class="chip">REST API</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Server-side geofencing:</strong> every check-in and check-out is verified on the server against the branch radius — outside the fence returns 403 with the measured distance; GPS accuracy is recorded and weak readings are flagged for HR review.</li>
+        <li><strong>Late &amp; overtime policies:</strong> late minutes counted past the shift start plus a grace period, overtime counted past the scheduled shift end, early leave detected — all computed from the shift, never from the phone clock.</li>
+        <li><strong>Offline sync:</strong> check-ins made without internet are queued on the device and synced automatically on reconnect, with idempotency keys so a retry can never create a duplicate — out-of-range queued events are stored as visible rejections, never silently accepted.</li>
+        <li><strong>Leave &amp; corrections:</strong> employees request leave or record corrections; a manager approves or rejects, and an approved correction recomputes late and overtime automatically.</li>
+        <li><strong>Payroll-ready reports:</strong> daily board and monthly summary as JSON, real .xlsx (ExcelJS) and Arabic PDF (pdfkit) with present days, late minutes, overtime minutes and total hours per employee.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/hr-attendance.git
+cd hr-attendance
+npm install
+npm start   <span class="c"># → http://localhost:3000 (check-in) · /manage (board / reports)</span>
+npm run verify   <span class="c"># 58 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; manager <code>manager / 2222</code> &middot; employee <code>employee / 1111</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/hr-attendance" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </section>
