@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking and school portal — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal and inventory system — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
 <style>
   :root {
     --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Five complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Six complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All five projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All six projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -268,6 +268,37 @@ npm run verify   <span class="c"># 50 automated checks</span></pre></div>
       <p class="demo-logins">Demo logins (demo only): school 1 admin <code>admin / 1234</code> &middot; teacher <code>teacher / 2222</code> &middot; parent <code>parent / 1111</code> &middot; school 2 admin <code>admin2 / 1234</code></p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/school-portal" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Inventory + Purchase Orders <span class="ar">«نظام إدارة مخازن»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite &middot; 42/42 automated checks</div>
+      <p class="desc">An inventory and purchase-order system for a foodstuffs wholesaler with an Arabic RTL interface. Two warehouses, 18 items, suppliers, and a purchase-order workflow with approval limits — plus low-stock alerts, ABC analysis and demand forecasting, all built on a movements ledger that makes every stock balance auditable.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">REST API</span><span class="chip">Vanilla JS</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Purchase-order workflow:</strong> draft &rarr; submitted &rarr; approved / rejected &rarr; received (partial receive allowed) — a supervisor approves up to 20,000 EGP, a manager any amount, and every step is audited with who decided and when.</li>
+        <li><strong>Balance integrity:</strong> stock can never go negative — every change runs in a transaction against the movements ledger, so an over-issue or over-transfer is rejected and the balance stays untouched.</li>
+        <li><strong>ABC analysis:</strong> items ranked by 90 days of usage value — class A covers about 80% of value, B the next 15%, C the rest.</li>
+        <li><strong>Demand forecasting:</strong> a 30-day moving average of daily use suggests a reorder quantity from lead time plus 3 days of safety stock, minus the current balance.</li>
+        <li><strong>Low-stock alerts &amp; full log:</strong> every receive, issue, adjustment and transfer is recorded with the balance after each movement, and items at or below their reorder point are listed for reordering.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/inventory-system.git
+cd inventory-system
+npm install
+npm start   <span class="c"># → http://localhost:3000 (dashboard) · /manage (POs / approvals / reports)</span>
+npm run verify   <span class="c"># 42 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): storekeeper <code>storekeeper / 1111</code> &middot; supervisor <code>supervisor / 2222</code> &middot; manager <code>manager / 1234</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/inventory-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </section>

@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents five complete, runnable full-stack projects:
+It presents six complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -30,6 +30,14 @@ It presents five complete, runnable full-stack projects:
    homework, attendance, grades, fees with partial payments, messages,
    events, three Arabic PDF reports, semantic colour system (70/25/5).
    Repo: https://github.com/ahmedmaghrabyelgendy/school-portal
+6. **Inventory + Purchase Orders «نظام إدارة مخازن»** — inventory
+   system for a wholesaler (Node.js + Express + SQLite), two
+   warehouses, purchase-order workflow with approval limits
+   (supervisor ≤ 20,000 EGP, manager unlimited), balance integrity
+   via a movements ledger (stock can never go negative), low-stock
+   alerts, ABC analysis, demand forecasting from a 30-day moving
+   average.
+   Repo: https://github.com/ahmedmaghrabyelgendy/inventory-system
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.
