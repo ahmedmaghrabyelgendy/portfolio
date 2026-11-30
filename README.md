@@ -1,7 +1,7 @@
 # Portfolio — Ahmed Maghraby
 
 Single-page portfolio site for Ahmed Maghraby, full-stack developer.
-It presents four complete, runnable full-stack projects:
+It presents five complete, runnable full-stack projects:
 
 1. **Restaurant Ordering System «مطعم لذّة»** — full-stack ordering system
    (Node.js + Express + SQLite + Socket.IO), offline-first cart, live order
@@ -24,6 +24,12 @@ It presents four complete, runnable full-stack projects:
    idempotency key), Arabic prescription PDFs, reminder pipeline,
    visit records and medical history, ledger-only payments.
    Repo: https://github.com/ahmedmaghrabyelgendy/clinic-appointments
+5. **School / Education-Centre Portal «بوابة مدرسة»** — multi-tenant
+   portal for schools and centres (Node.js + Express + SQLite + pdfkit),
+   parents / teachers / admin with strict per-school data isolation,
+   homework, attendance, grades, fees with partial payments, messages,
+   events, three Arabic PDF reports, semantic colour system (70/25/5).
+   Repo: https://github.com/ahmedmaghrabyelgendy/school-portal
 
 The site is a single self-contained file, `docs/index.html` — inline CSS,
 no external dependencies except system fonts.

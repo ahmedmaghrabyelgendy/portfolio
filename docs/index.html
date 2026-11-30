@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace and clinic appointment booking — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking and school portal — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
 <style>
   :root {
     --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Four complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Five complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All four projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All five projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -237,6 +237,37 @@ npm run verify   <span class="c"># 31 automated checks</span></pre></div>
       <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; doctor <code>doctor / 2222</code> &middot; patient <code>patient / 1111</code></p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/clinic-appointments" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>School / Education-Centre Portal <span class="ar">«بوابة مدرسة»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + pdfkit &middot; 50/50 automated checks</div>
+      <p class="desc">A multi-tenant portal for schools and education centres with an Arabic RTL interface. Parents follow their children&rsquo;s homework, grades, fees, messages and events; teachers manage their classes, attendance and grading; admins run the whole school — with every school&rsquo;s data strictly isolated from the others.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">pdfkit</span><span class="chip">REST API</span><span class="chip">Vanilla JS</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Multi-tenant isolation:</strong> one shared schema, <code>school_id</code> on every tenant table, enforced server-side in a single scope module — reads of another school&rsquo;s records return 404 and never confirm they exist.</li>
+        <li><strong>Role-based views:</strong> a parent sees only their own children, a teacher only their classes, an admin the whole school — 18 tables covering homework, attendance, grades, messages, events, fees and payments.</li>
+        <li><strong>Three Arabic PDF reports:</strong> attendance sheet, grades report and fees statement — pdfkit with word-by-word shaping and an embedded Noto Naskh font.</li>
+        <li><strong>Fees ledger:</strong> partial payments allowed, and an idempotent retry returns the original payment instead of charging twice.</li>
+        <li><strong>Semantic colour system:</strong> blue means lessons, green means done, yellow means exams, red means attention — a 70/25/5 layout (70% white, 25% blue structure, 5% meaning accents) in the Cairo typeface.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/school-portal.git
+cd school-portal
+npm install
+npm start   <span class="c"># → http://localhost:3000 (parent portal) · /manage (admin / teacher)</span>
+npm run verify   <span class="c"># 50 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): school 1 admin <code>admin / 1234</code> &middot; teacher <code>teacher / 2222</code> &middot; parent <code>parent / 1111</code> &middot; school 2 admin <code>admin2 / 1234</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/school-portal" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </section>
