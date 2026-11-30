@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal, inventory system and e-learning platform — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
+<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal, inventory system, e-learning platform and news aggregator — Node.js, Express, SQLite, Socket.IO, pdfkit, offline-first.">
 <style>
   :root {
     --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
@@ -112,7 +112,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <p class="sub">Seven complete full-stack systems — designed, built, tested and verified end to end.</p>
+    <p class="sub">Eight complete full-stack systems — designed, built, tested and verified end to end.</p>
 
     <article class="project">
       <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
@@ -140,7 +140,7 @@ npm install
 npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
 npm run verify   <span class="c"># 20 automated checks</span></pre></div>
 
-      <p class="note">All seven projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
+      <p class="note">All eight projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
@@ -330,6 +330,37 @@ npm run verify   <span class="c"># 88 automated checks</span></pre></div>
       <p class="demo-logins">Demo logins (demo only): student <code>student / 1111</code> &middot; teacher <code>teacher / 2222</code> &middot; admin <code>admin / 1234</code></p>
 
       <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/elearning-platform" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h3>Arabic News Aggregator <span class="ar">«مجمع أخبار عربي»</span></h3>
+      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite &middot; 76/76 automated checks</div>
+      <p class="desc">An Arabic news and content aggregator with NLP: live RSS ingestion from real Arabic sources, Arabic search that tolerates diacritics and alef variants, automatic keyword classification, an in-memory cache, and recommendations built from reading behaviour.</p>
+
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+        <span class="chip">REST API</span><span class="chip">rss-parser</span>
+      </div>
+
+      <h4>Key features</h4>
+      <ul class="features">
+        <li><strong>Arabic NLP:</strong> normalization (diacritics stripped, alef forms unified, ة &rarr; ه, ى &rarr; ي, tatweel removed) plus light stemming, applied to articles and queries alike — searching «أخبَار» finds «الاخبار».</li>
+        <li><strong>Live RSS ingestion:</strong> fetches real Arabic feeds (BBC Arabic, Al Jazeera, Sky News Arabia…) with per-source error handling and dedupe; seeded articles keep the demo working offline.</li>
+        <li><strong>Automatic classification:</strong> keyword scoring per category (sports / politics / tech / economy / health / culture), title hits worth 3&times;; below threshold &rarr; «عام».</li>
+        <li><strong>Recommendations &amp; trending:</strong> content-based scores from the reader&rsquo;s category history, recency and popularity; most-read in the last 24 hours.</li>
+        <li><strong>Cache &amp; bookmarks:</strong> in-memory LRU cache (60s TTL) for lists and search, with hit / miss stats; personal bookmarks per reader.</li>
+      </ul>
+
+      <h4>How to run</h4>
+      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/news-aggregator.git
+cd news-aggregator
+npm install
+npm start   <span class="c"># → http://localhost:3000 (news home) · /manage (sources / ingest / stats)</span>
+npm run verify   <span class="c"># 76 automated checks</span></pre></div>
+
+      <p class="demo-logins">Demo logins (demo only): reader <code>reader / 1111</code> &middot; admin <code>admin / 1234</code></p>
+
+      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/news-aggregator" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </section>
