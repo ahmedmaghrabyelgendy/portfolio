@@ -1,0 +1,54 @@
+{
+  "luxury-entrance.svga": {
+    "bytes": 205789,
+    "magic": "78da",
+    "version": "2.0.0",
+    "canvas": "1080x720",
+    "fps": 30,
+    "frames": 135,
+    "duration_s": 4.5,
+    "sprites": 60,
+    "images": {
+      "car": "880x254 P 64251B",
+      "refl": "880x254 P 47204B",
+      "glow": "920x300 P 8731B",
+      "dot": "24x24 RGBA 989B",
+      "streak": "340x6 RGBA 152B",
+      "floor": "960x4 RGBA 215B",
+      "plate": "560x92 RGBA 5580B",
+      "title": "760x130 P 3881B"
+    },
+    "render_check": "verify-luxury-entrance-frame95.png"
+  },
+  "avatar-frame-vip.svga": {
+    "bytes": 17802,
+    "magic": "78da",
+    "version": "2.0.0",
+    "canvas": "512x512",
+    "fps": 30,
+    "frames": 60,
+    "duration_s": 2.0,
+    "sprites": 9,
+    "images": {
+      "frame": "512x512 P 11600B",
+      "spark": "64x64 RGBA 1389B"
+    },
+    "render_check": "verify-avatar-frame-vip-frame30.png"
+  },
+  "level-badge-50.svga": {
+    "bytes": 9190,
+    "magic": "78da",
+    "version": "2.0.0",
+    "canvas": "640x256",
+    "fps": 30,
+    "frames": 60,
+    "duration_s": 2.0,
+    "sprites": 5,
+    "images": {
+      "badge": "640x256 P 5772B",
+      "shine": "252x300 P 2383B",
+      "spark": "64x64 RGBA 1389B"
+    },
+    "render_check": "verify-level-badge-50-frame30.png"
+  }
+}
