@@ -16,6 +16,12 @@ Concept samples are labelled Concept; they are not client work.
 - The Interview — talking-content edit sample; [watch on Google Drive](https://drive.google.com/file/d/1Oq-LpvznmOHI3Ai3XSRUwg7ewUzs9zt7/view?usp=drivesdk)
 - The Keynote — stage-talk edit sample; [watch on Google Drive](https://drive.google.com/file/d/1dFBZYW5jRkntl1nKkBkWsBo52WRBZkMO/view?usp=drivesdk)
 - The Address — direct-to-camera edit sample; [watch on Google Drive](https://drive.google.com/file/d/1lzQntSC-ngJ4y8i2UWheWQCg_uah-HTF/view?usp=drivesdk)
+- [Motion explainers (5)](explainer-motion-5/) — code-drawn animated explainers with Egyptian voiceover, approved 2026-12-16:
+  - How Air Conditioning Cools — [watch on Google Drive](https://drive.google.com/file/d/16x_yyTVkRHl34X_T7asIbqo8vmY7Zf7e/view?usp=drivesdk)
+  - How Solar Panels Generate Electricity — [watch on Google Drive](https://drive.google.com/file/d/1Vzu_pw_4A9xvPpR4py9tjmke5Q3ONpgn/view?usp=drivesdk)
+  - How Water Purification Works — [watch on Google Drive](https://drive.google.com/file/d/1YIOYexg14shyug-8_gncGHHpFMUsEBa3/view?usp=drivesdk)
+  - How a Lithium Battery Charges — [watch on Google Drive](https://drive.google.com/file/d/1xhCt-5Mk4hO6GisHHouKv9aNi5Mjwqgp/view?usp=drivesdk)
+  - How the Internet Reaches Your Home — [watch on Google Drive](https://drive.google.com/file/d/10t2BaV7HTd3Y1tqknMew3mo0EbkqSFyh/view?usp=drivesdk)
 - [SVGA pack](svga-pack/) — entrance/frame/badge docs and build scripts (binary .svga files hosted separately)
 - [CV](CV.md)
 
