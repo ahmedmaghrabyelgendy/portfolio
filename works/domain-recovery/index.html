@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استرجاع الدومين وتأمين الاستضافة — عينة Concept</title>
+<style>
+:root{--bg:#0b1220;--card:#121c2e;--text:#eef3f8;--muted:#a9b7c6;--teal:#14b8a6;--amber:#f5a623;--line:#243449}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 18px 56px}
+.badge{display:inline-block;background:var(--amber);color:#1a1200;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+h1{font-size:32px;margin:14px 0 8px}.sub{color:var(--muted);line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:22px}
+.bar{height:10px;background:#0b1220;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .35s}
+.count{color:var(--muted);margin:10px 0 4px;font-size:14px}
+ul{list-style:none;padding:0;margin:14px 0 0}li{border-top:1px solid var(--line)}
+label{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;cursor:pointer;line-height:1.7}
+input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+li.done span{color:var(--muted);text-decoration:line-through}
+.note{border:1px solid var(--amber);border-radius:12px;padding:14px 16px;margin-top:20px;line-height:1.8;background:rgba(245,166,35,.08)}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">Concept — عينة خدمة</span>
+<h1>استرجاع الدومين وتأمين الاستضافة</h1>
+<p class="sub">صفحة تفاعلية بقائمة فحص لخطوات استرجاع دومين وتأمين الاستضافة، من غير أي بيانات حقيقية. علّم على كل خطوة لما تخلص وشوف التقدم.</p>
+<div class="card">
+<div class="bar"><i id="fill"></i></div>
+<p class="count" id="count"></p>
+<ul id="list">
+<li><label><input type="checkbox" checked><span>تشخيص حالة الدومين والاستضافة وتحديد المسجل</span></label></li>
+<li><label><input type="checkbox" checked><span>الاسترجاع الرسمي عبر المسجل وإثبات الملكية</span></label></li>
+<li><label><input type="checkbox" checked><span>تأمين الحساب وتفعيل التحقق بخطوتين 2FA</span></label></li>
+<li><label><input type="checkbox" checked><span>مراجعة سجلات DNS</span></label></li>
+<li><label><input type="checkbox" checked><span>تفعيل SSL / HTTPS</span></label></li>
+<li><label><input type="checkbox" checked><span>مراجعة الصلاحيات وحذف المستخدمين القدام</span></label></li>
+<li><label><input type="checkbox"><span>نسخة احتياطية كاملة وتقرير مختصر بما تم</span></label></li>
+</ul>
+</div>
+<p class="note"><strong>ملحوظة مهمة:</strong> كلمات المرور وبيانات الدخول يدخلها العميل بنفسه، لا يتم استلامها أبدًا.</p>
+<p><a href="../../">← رجوع للبورتفوليو</a></p>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('#list input')];
+function update(){
+  const done=boxes.filter(b=>b.checked).length;
+  document.getElementById('fill').style.width=(done/boxes.length*100)+'%';
+  document.getElementById('count').textContent='خلصت '+done+' من '+boxes.length+' خطوات';
+  boxes.forEach(b=>b.closest('li').classList.toggle('done',b.checked));
+}
+boxes.forEach(b=>b.addEventListener('change',update));update();
+</script>
+</body>
+</html>
