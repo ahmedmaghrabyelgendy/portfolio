@@ -1,545 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmed Maghraby — Full-Stack Developer</title>
-<meta name="description" content="Portfolio of Ahmed Maghraby, full-stack developer. Restaurant ordering system, retail POS system, home-services marketplace, clinic appointment booking, school portal, inventory system, e-learning platform, news aggregator and Arabic OCR for invoices — Node.js, Express, SQLite, Socket.IO, pdfkit, Tesseract.js, offline-first.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أحمد مغربي — موشن جرافيك ومونتاج وبناء مواقع</title>
 <style>
-  :root {
-    --bg:#0a0e14; --panel:#121826; --panel2:#0f1520; --text:#e8ecf1;
-    --muted:#9aa7b8; --amber:#f5b942; --teal:#2dd4bf; --line:#232c3d;
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6; }
-  a { color:var(--amber); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-  nav { padding:20px 0; border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; justify-content:space-between; align-items:center; }
-  nav .logo { font-weight:700; color:var(--text); font-size:1.05rem; }
-  nav .logo span { color:var(--amber); }
-  nav .links a { color:var(--muted); margin-left:22px; font-size:.95rem; }
-  nav .links a:hover { color:var(--text); }
-  header.hero { padding:72px 0 48px; text-align:center; }
-  header.hero h1 { font-size:2.6rem; line-height:1.15; margin-bottom:10px; }
-  header.hero h1 span { color:var(--amber); }
-  header.hero h2 { font-size:1.25rem; font-weight:600; color:var(--teal); margin-bottom:14px; }
-  header.hero p { color:var(--muted); max-width:640px; margin:0 auto 10px; font-size:1.05rem; }
-  header.hero p.note { font-size:.95rem; }
-  .cta { margin-top:26px; }
-  .cta a { display:inline-block; padding:11px 22px; border-radius:8px; font-weight:600;
-    margin:0 6px; border:1px solid var(--amber); }
-  .cta a.primary { background:var(--amber); color:#111; }
-  .cta a.primary:hover { text-decoration:none; background:#ffc95e; }
-  .cta a.ghost { color:var(--amber); }
-  .cta a.ghost:hover { text-decoration:none; background:rgba(245,185,66,.08); }
-  section { padding:44px 0; border-top:1px solid var(--line); }
-  section h2 { font-size:1.5rem; margin-bottom:6px; }
-  section p.sub { color:var(--muted); margin-bottom:24px; }
-  .project { background:var(--panel); border:1px solid var(--line); border-radius:16px;
-    padding:28px; margin-bottom:28px; }
-  .project h3 { font-size:1.35rem; margin-bottom:2px; }
-  .project h3 .ar { color:var(--amber); }
-  .project .meta { color:var(--teal); font-size:.88rem; margin-bottom:12px; }
-  .project p.desc { color:var(--muted); margin-bottom:16px; max-width:760px; }
-  .project h4 { font-size:.95rem; color:var(--text); margin:18px 0 8px; }
-  .features { list-style:none; }
-  .features li { padding:4px 0 4px 22px; position:relative; color:var(--muted); }
-  .features li::before { content:"›"; position:absolute; left:6px; color:var(--amber);
-    font-weight:700; }
-  .features li strong { color:var(--text); font-weight:600; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
-  .chip { background:var(--panel2); border:1px solid var(--line); border-radius:999px;
-    padding:5px 13px; font-size:.85rem; color:var(--text); }
-  .run { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-    padding:14px 16px; margin-top:14px; overflow-x:auto; }
-  .run pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:.85rem; line-height:1.55; color:#c8d3e0; white-space:pre; }
-  .run pre .c { color:#6b7a8d; }
-  .btn { display:inline-block; margin-top:16px; padding:9px 18px; border:1px solid var(--amber);
-    border-radius:8px; color:var(--amber); font-size:.92rem; font-weight:600; }
-  .btn:hover { background:var(--amber); color:#111; text-decoration:none; }
-  .note { margin-top:14px; font-size:.9rem; color:var(--muted);
-    border-left:3px solid var(--teal); padding-left:12px; }
-  .note code { color:var(--text); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em; }
-  .demo-logins { margin-top:12px; font-size:.92rem; color:var(--muted); }
-  .demo-logins code { color:var(--text); font-family:ui-monospace,Menlo,Consolas,monospace;
-    font-size:.88em; background:var(--panel2); border:1px solid var(--line);
-    border-radius:5px; padding:1px 6px; }
-  .video-wrap { position:relative; padding-bottom:56.25%; height:0; overflow:hidden;
-    border-radius:12px; margin-bottom:16px; background:#000; }
-  .video-wrap iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
-  .skill-chips { display:flex; flex-wrap:wrap; gap:10px; }
-  .skill-chips .chip { padding:8px 16px; font-size:.92rem; }
-  .contact { text-align:center; }
-  .contact p { color:var(--muted); margin-bottom:14px; }
-  .contact .mail { font-size:1.15rem; }
-  footer { border-top:1px solid var(--line); padding:24px 0 40px; text-align:center;
-    color:var(--muted); font-size:.85rem; }
-  @media (max-width:600px){
-    header.hero h1 { font-size:1.9rem; }
-    .project { padding:20px; }
-    nav .links a { margin-left:14px; }
-  }
+:root{--bg:#FAF6EF;--card:#fff;--ink:#14201F;--muted:#5C6B68;--teal:#0E7C7B;--amber:#E8A33D;--line:#E5DCCB}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--card:#182019;--ink:#F2EDE3;--muted:#9DB0AA;--teal:#2EC4B6;--amber:#F0B45A;--line:#2A352E}}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:56px 24px 24px;max-width:1080px;margin:auto}
+h1{font-size:44px;margin:0 0 8px}.tag{color:var(--teal);font-size:20px;font-weight:600}
+.sub{color:var(--muted);max-width:640px;line-height:1.8}
+nav{position:sticky;top:0;background:var(--bg);border-block:1px solid var(--line);padding:12px 24px;display:flex;gap:10px;flex-wrap:wrap;z-index:5}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
+nav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:1080px;margin:auto;padding:28px 24px 64px}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.work h3{margin:0 0 8px}.work p{color:var(--muted);line-height:1.7;margin:0 0 12px}
+.badge{display:inline-block;background:var(--amber);color:#14201F;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
+iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+footer{border-top:1px solid var(--line);padding:24px;color:var(--muted);text-align:center}
+.lang{margin-inline-start:auto}
 </style>
 </head>
-<body id="top">
-
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top">Ahmed <span>Maghraby</span></a>
-    <div class="links">
-      <a href="#projects">Projects</a>
-      <a href="#video">Video Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Ahmed <span>Maghraby</span></h1>
-    <h2>Full-Stack Developer</h2>
-    <p>Building complete, runnable web applications with Node.js, Express, SQLite and Socket.IO — offline-first, tested, and ready to deploy.</p>
-    <p class="note">Background in video editing and motion graphics; now focused on full-stack development.</p>
-    <div class="cta">
-      <a class="primary" href="#projects">View Projects</a>
-      <a class="ghost" href="#contact">Get in Touch</a>
-    </div>
-  </div>
+<body>
+<header>
+<h1>أحمد مغربي</h1>
+<div class="tag">موشن جرافيك · مونتاج فيديو · بناء مواقع</div>
+<p class="sub">حركة هادية، عينات صادقة بجودة التسليم، والعيوب بتتقال قبل ما تلاقيها. الفيوم، مصر. متاح بعد العصر بتوقيت القاهرة.</p>
 </header>
-
-<section id="projects">
-  <div class="wrap">
-    <h2>Featured Projects</h2>
-    <p class="sub">Eleven complete full-stack systems — designed, built, tested and verified end to end.</p>
-
-    <article class="project">
-      <h3>Restaurant Ordering System <span class="ar">«مطعم لذّة»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO &middot; 20/20 automated checks</div>
-      <p class="desc">A complete ordering system for an Egyptian restaurant with an Arabic RTL interface. Customers browse a categorized menu, build a cart, place an order and track it live from pending to delivered — while the kitchen manages orders and delivery analytics from an admin dashboard.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Socket.IO</span><span class="chip">REST API</span><span class="chip">Vanilla JS</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Offline-first cart:</strong> the cart lives in localStorage; orders placed with no connection are queued in an outbox and sync automatically when the connection returns.</li>
-        <li><strong>Idempotency keys:</strong> a dropped connection can never create a duplicate order — retries return the original order.</li>
-        <li><strong>Live order tracking:</strong> one Socket.IO room per order, so status updates reach exactly the customer watching it; the admin room sees every order instantly.</li>
-        <li><strong>Honest money:</strong> all prices in integer cents, totals computed server-side from database prices — the client never decides what an order costs.</li>
-        <li><strong>Delivery analytics:</strong> revenue, on-time delivery rate and late orders, with a 45-minute SLA derived from the status-history table.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system.git
-cd restaurant-ordering-system
-npm install
-npm start   <span class="c"># → http://localhost:3000 (customer) · /admin (dashboard)</span>
-npm run verify   <span class="c"># 20 automated checks</span></pre></div>
-
-      <p class="note">All eleven projects serve on port 3000 by default. To run them side by side, start each extra one on another port, e.g. <code>PORT=3001 npm start</code>.</p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/restaurant-ordering-system" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Retail POS System</h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO &middot; 31/31 automated checks</div>
-      <p class="desc">A complete point-of-sale system for a small retail shop with an Arabic RTL interface. Cashiers scan barcodes, build invoices and take cash or card payments; managers control products, approve returns, close shifts and read profit reports. The system works fully offline and syncs automatically when the connection returns.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Socket.IO</span><span class="chip">IndexedDB</span><span class="chip">RBAC</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Barcode scanning:</strong> a USB scanner acts as a keyboard wedge — scan, and the product is in the cart with a change calculator for cash payments.</li>
-        <li><strong>Returns with manager approval:</strong> a return restores stock and records the refund only after a manager approves it; it can never exceed the sold quantity.</li>
-        <li><strong>Shift close with cash reconciliation:</strong> expected cash is derived from opening cash + cash sales − refunds, and the difference against counted cash is recorded, never absorbed.</li>
-        <li><strong>Role-based access control:</strong> 10 permission codes in the database, enforced server-side on every endpoint — cashier (sell + returns) vs manager (everything).</li>
-        <li><strong>Offline-first sync:</strong> the product catalog is cached in IndexedDB and sales are queued in an outbox; the bulk sync endpoint reports per-item created / deduped / error, and every stock change is written to an audit trail.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/pos-system.git
-cd pos-system
-npm install
-npm start   <span class="c"># → http://localhost:3000 (POS) · /manage (products / returns / shifts / reports)</span>
-npm run verify   <span class="c"># 31 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): manager <code>manager / 1234</code> &middot; cashier <code>cashier / 0000</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/pos-system" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Home-Services Marketplace <span class="ar">«خدماتي»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO &middot; 42/42 automated checks</div>
-      <p class="desc">A complete two-sided marketplace connecting customers with home-service providers (plumbing, electrical, cleaning, painting, carpentry, AC). Customers post a request, providers quote, the customer books, money moves in escrow — and the customer rates the experience after completion, while an admin resolves any disputes.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">REST API</span>
-        <span class="chip">Vanilla JS</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Smart matching:</strong> hard filters (category, availability, distance within the provider&rsquo;s radius, a slot covering the day) then a 0–100 score — 50&middot;rating/5 + 30&middot;(1&minus;distance/radius) + 20&middot;completed-history — with a 3.0/5 default for new providers so cold start doesn&rsquo;t mean zero.</li>
-        <li><strong>Escrow milestone payments:</strong> a 30% deposit is held when a quote is accepted, milestones are held as work progresses, and everything is released only on completion — no real gateway, a ledger with held / released / refunded states.</li>
-        <li><strong>Automatic 15% platform commission:</strong> computed on completion from the agreed price and recorded in a commissions ledger — no manual bookkeeping.</li>
-        <li><strong>Disputes freeze payments:</strong> a dispute stops every release until an admin resolves it — full refund, release to the provider, or a split, with the commission recomputed on what the provider actually keeps.</li>
-        <li><strong>Live negotiation chat:</strong> one Socket.IO room per request, so the customer and provider negotiate in real time, with a re-fetch fallback if the socket drops.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/home-services-marketplace.git
-cd home-services-marketplace
-npm install
-npm start   <span class="c"># → http://localhost:3000</span>
-npm run verify   <span class="c"># 42 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): admin <code>admin@marketplace.eg / admin123</code> &middot; customer <code>customer@marketplace.eg / 1111</code> &middot; provider <code>provider@marketplace.eg / 2222</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/home-services-marketplace" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Clinic Appointment Booking <span class="ar">«عيادة النور»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + pdfkit &middot; 31/31 automated checks</div>
-      <p class="desc">A complete appointment booking system for a small Egyptian clinic with an Arabic RTL interface. Patients pick a doctor, see real available slots and book; doctors confirm visits and issue Arabic prescription PDFs; the admin sees today&rsquo;s calendar, revenue and reminders.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">pdfkit</span><span class="chip">REST API</span><span class="chip">Vanilla JS</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>No double-booking:</strong> a BEGIN IMMEDIATE transaction + overlap check (409) + idempotency key — a simultaneous race test proves exactly one of two bookings for the same slot succeeds.</li>
-        <li><strong>Arabic prescription PDF:</strong> pdfkit with word-by-word shaping and an embedded Noto Naskh font, verified rendered with correctly connected Arabic.</li>
-        <li><strong>Reminder pipeline:</strong> reminders 24h and 1h before each appointment, sent by a run-due sweep — stub provider, no real SMS claimed.</li>
-        <li><strong>Ledger-only payments:</strong> every appointment is paid, unpaid, or pay-at-visit — no real gateway, a ledger with a clear status per appointment.</li>
-        <li><strong>Visit records &amp; medical history:</strong> each visit stores diagnosis and notes, and every patient keeps a medical history across visits.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/clinic-appointments.git
-cd clinic-appointments
-npm install
-npm start   <span class="c"># → http://localhost:3000 (booking) · /manage (admin / doctor)</span>
-npm run verify   <span class="c"># 31 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; doctor <code>doctor / 2222</code> &middot; patient <code>patient / 1111</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/clinic-appointments" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>School / Education-Centre Portal <span class="ar">«بوابة مدرسة»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + pdfkit &middot; 50/50 automated checks</div>
-      <p class="desc">A multi-tenant portal for schools and education centres with an Arabic RTL interface. Parents follow their children&rsquo;s homework, grades, fees, messages and events; teachers manage their classes, attendance and grading; admins run the whole school — with every school&rsquo;s data strictly isolated from the others.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">pdfkit</span><span class="chip">REST API</span><span class="chip">Vanilla JS</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Multi-tenant isolation:</strong> one shared schema, <code>school_id</code> on every tenant table, enforced server-side in a single scope module — reads of another school&rsquo;s records return 404 and never confirm they exist.</li>
-        <li><strong>Role-based views:</strong> a parent sees only their own children, a teacher only their classes, an admin the whole school — 18 tables covering homework, attendance, grades, messages, events, fees and payments.</li>
-        <li><strong>Three Arabic PDF reports:</strong> attendance sheet, grades report and fees statement — pdfkit with word-by-word shaping and an embedded Noto Naskh font.</li>
-        <li><strong>Fees ledger:</strong> partial payments allowed, and an idempotent retry returns the original payment instead of charging twice.</li>
-        <li><strong>Semantic colour system:</strong> blue means lessons, green means done, yellow means exams, red means attention — a 70/25/5 layout (70% white, 25% blue structure, 5% meaning accents) in the Cairo typeface.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/school-portal.git
-cd school-portal
-npm install
-npm start   <span class="c"># → http://localhost:3000 (parent portal) · /manage (admin / teacher)</span>
-npm run verify   <span class="c"># 50 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): school 1 admin <code>admin / 1234</code> &middot; teacher <code>teacher / 2222</code> &middot; parent <code>parent / 1111</code> &middot; school 2 admin <code>admin2 / 1234</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/school-portal" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Inventory + Purchase Orders <span class="ar">«نظام إدارة مخازن»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite &middot; 42/42 automated checks</div>
-      <p class="desc">An inventory and purchase-order system for a foodstuffs wholesaler with an Arabic RTL interface. Two warehouses, 18 items, suppliers, and a purchase-order workflow with approval limits — plus low-stock alerts, ABC analysis and demand forecasting, all built on a movements ledger that makes every stock balance auditable.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">REST API</span><span class="chip">Vanilla JS</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Purchase-order workflow:</strong> draft &rarr; submitted &rarr; approved / rejected &rarr; received (partial receive allowed) — a supervisor approves up to 20,000 EGP, a manager any amount, and every step is audited with who decided and when.</li>
-        <li><strong>Balance integrity:</strong> stock can never go negative — every change runs in a transaction against the movements ledger, so an over-issue or over-transfer is rejected and the balance stays untouched.</li>
-        <li><strong>ABC analysis:</strong> items ranked by 90 days of usage value — class A covers about 80% of value, B the next 15%, C the rest.</li>
-        <li><strong>Demand forecasting:</strong> a 30-day moving average of daily use suggests a reorder quantity from lead time plus 3 days of safety stock, minus the current balance.</li>
-        <li><strong>Low-stock alerts &amp; full log:</strong> every receive, issue, adjustment and transfer is recorded with the balance after each movement, and items at or below their reorder point are listed for reordering.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/inventory-system.git
-cd inventory-system
-npm install
-npm start   <span class="c"># → http://localhost:3000 (dashboard) · /manage (POs / approvals / reports)</span>
-npm run verify   <span class="c"># 42 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): storekeeper <code>storekeeper / 1111</code> &middot; supervisor <code>supervisor / 2222</code> &middot; manager <code>manager / 1234</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/inventory-system" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Mini E-Learning Platform <span class="ar">«منصة تعليم إلكتروني مصغرة»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + pdfkit &middot; 88/88 automated checks</div>
-      <p class="desc">An Arabic courses platform with student / teacher / admin roles: video lessons behind signed expiring playback links, per-lesson progress tracking, auto-graded quizzes, digital certificates with verification codes, and a Q&amp;A forum inside each course.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">REST API</span><span class="chip">pdfkit</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Signed video streaming:</strong> every lesson plays through a short-lived HMAC token (10 minutes) issued per enrolled student — the direct video URL is never exposed, and forged or expired tokens are rejected.</li>
-        <li><strong>Per-lesson progress:</strong> throttled playback heartbeats plus a &laquo;lesson complete&raquo; action; a lesson counts complete at 90% watched, and course progress drives completion.</li>
-        <li><strong>Quizzes &amp; certificates:</strong> multiple-choice quizzes auto-graded with a 70% pass mark; an Arabic certificate PDF (pdfkit) is issued only when the course is complete and the quiz is passed, with a unique verification code.</li>
-        <li><strong>Payments ledger:</strong> paid courses create a payment row (pending &rarr; paid via a provider stub) and enrollment activates only when paid; free courses enroll immediately. Paymob / Fawry documented as the production path.</li>
-        <li><strong>Course forum:</strong> Q&amp;A threads per course, visible only to enrolled students and the teacher, who marks the accepted answer.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/elearning-platform.git
-cd elearning-platform
-npm install
-npm start   <span class="c"># → http://localhost:3000 (catalog) · /manage (teacher / admin)</span>
-npm run verify   <span class="c"># 88 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): student <code>student / 1111</code> &middot; teacher <code>teacher / 2222</code> &middot; admin <code>admin / 1234</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/elearning-platform" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Arabic News Aggregator <span class="ar">«مجمع أخبار عربي»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite &middot; 76/76 automated checks</div>
-      <p class="desc">An Arabic news and content aggregator with NLP: live RSS ingestion from real Arabic sources, Arabic search that tolerates diacritics and alef variants, automatic keyword classification, an in-memory cache, and recommendations built from reading behaviour.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">REST API</span><span class="chip">rss-parser</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Arabic NLP:</strong> normalization (diacritics stripped, alef forms unified, ة &rarr; ه, ى &rarr; ي, tatweel removed) plus light stemming, applied to articles and queries alike — searching «أخبَار» finds «الاخبار».</li>
-        <li><strong>Live RSS ingestion:</strong> fetches real Arabic feeds (BBC Arabic, Al Jazeera, Sky News Arabia…) with per-source error handling and dedupe; seeded articles keep the demo working offline.</li>
-        <li><strong>Automatic classification:</strong> keyword scoring per category (sports / politics / tech / economy / health / culture), title hits worth 3&times;; below threshold &rarr; «عام».</li>
-        <li><strong>Recommendations &amp; trending:</strong> content-based scores from the reader&rsquo;s category history, recency and popularity; most-read in the last 24 hours.</li>
-        <li><strong>Cache &amp; bookmarks:</strong> in-memory LRU cache (60s TTL) for lists and search, with hit / miss stats; personal bookmarks per reader.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/news-aggregator.git
-cd news-aggregator
-npm install
-npm start   <span class="c"># → http://localhost:3000 (news home) · /manage (sources / ingest / stats)</span>
-npm run verify   <span class="c"># 76 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): reader <code>reader / 1111</code> &middot; admin <code>admin / 1234</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/news-aggregator" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Arabic OCR for Invoices &amp; Receipts <span class="ar">«نظام OCR عربي للفواتير والإيصالات»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Tesseract.js &middot; 90/90 automated checks</div>
-      <p class="desc">An Arabic OCR system that turns invoice and receipt photos into structured data. Upload an image and the system reads the Arabic text, extracts vendor, date, line items and total, validates the total against the sum of items, flags mismatches for human review, and exports everything to CSV or real Excel — with a full audit trail of every correction.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Tesseract.js</span><span class="chip">ExcelJS</span><span class="chip">REST API</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Arabic OCR with two-scale recognition:</strong> every image is read at 1&times; and 2&times; and the results merged by internal consistency — because Tesseract misreads Arabic digits and item names at a single scale.</li>
-        <li><strong>Arabic-aware parsing:</strong> Arabic-Indic digits converted to Western digits, dates in Arabic month names and DD/MM/YYYY, line items (name + quantity + price), totals taken from the الإجمالي line.</li>
-        <li><strong>Validation rules:</strong> the total must equal the sum of items (&plusmn;1 EGP), every item needs a valid quantity and price, the date must parse and not be in the future, and the vendor must be present — any failure lands the invoice in &laquo;needs review&raquo; with a clear message.</li>
-        <li><strong>Correction loop with audit:</strong> edit any field or item in the UI; every edit is logged (who, what, when) and the validation rules re-run automatically until the invoice verifies.</li>
-        <li><strong>Exports &amp; dashboard:</strong> CSV export per invoice and real .xlsx (ExcelJS) for filtered lists, plus a dashboard with counts by status and category.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices.git
-cd arabic-ocr-invoices
-npm install
-npm start   <span class="c"># → http://localhost:3000 (upload + invoices) · /manage (dashboard)</span>
-npm run verify   <span class="c"># 90 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; user <code>user / 1111</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/arabic-ocr-invoices" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>HR Attendance with GPS Geofencing <span class="ar">«نظام حضور وانصراف بالموبايل مع GPS»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Geolocation &middot; 58/58 automated checks</div>
-      <p class="desc">A mobile attendance system that records employee check-in and check-out by geographic location. The server verifies every check-in against the branch geofence (haversine), computes late and overtime minutes from shift policies, syncs offline check-ins when the connection returns, and exports payroll-ready Excel and Arabic PDF reports — with leave requests and record corrections approved by a manager.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Geolocation</span><span class="chip">ExcelJS</span><span class="chip">REST API</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Server-side geofencing:</strong> every check-in and check-out is verified on the server against the branch radius — outside the fence returns 403 with the measured distance; GPS accuracy is recorded and weak readings are flagged for HR review.</li>
-        <li><strong>Late &amp; overtime policies:</strong> late minutes counted past the shift start plus a grace period, overtime counted past the scheduled shift end, early leave detected — all computed from the shift, never from the phone clock.</li>
-        <li><strong>Offline sync:</strong> check-ins made without internet are queued on the device and synced automatically on reconnect, with idempotency keys so a retry can never create a duplicate — out-of-range queued events are stored as visible rejections, never silently accepted.</li>
-        <li><strong>Leave &amp; corrections:</strong> employees request leave or record corrections; a manager approves or rejects, and an approved correction recomputes late and overtime automatically.</li>
-        <li><strong>Payroll-ready reports:</strong> daily board and monthly summary as JSON, real .xlsx (ExcelJS) and Arabic PDF (pdfkit) with present days, late minutes, overtime minutes and total hours per employee.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/hr-attendance.git
-cd hr-attendance
-npm install
-npm start   <span class="c"># → http://localhost:3000 (check-in) · /manage (board / reports)</span>
-npm run verify   <span class="c"># 58 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; manager <code>manager / 2222</code> &middot; employee <code>employee / 1111</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/hr-attendance" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>Mini Food Delivery for One City <span class="ar">«ميني فود ديليفري لمدينة واحدة»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Socket.IO + Leaflet &middot; 62/62 automated checks</div>
-      <p class="desc">A food-delivery platform for a single city (Cairo): restaurant menus, cart and orders, automatic dispatch of orders to drivers, live driver tracking on a map, and order ratings — with the city divided into delivery zones and dynamic surge pricing at peak hours.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">REST API</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Auto-dispatch:</strong> when an order is placed the server assigns the nearest available driver in the same zone; if none is available the order stays queued and retries every 30 seconds, and a driver has 60 seconds to accept before the order is offered to the next driver.</li>
-        <li><strong>Accurate ETA:</strong> driver-to-restaurant and restaurant-to-customer distances (haversine) at a 25 km/h city speed plus the restaurant&rsquo;s preparation time — recomputed on every driver location heartbeat.</li>
-        <li><strong>Surge pricing:</strong> per-zone peak windows multiply the delivery fee only, never the food — the multiplier and the fee breakdown are shown to the customer before confirming the order.</li>
-        <li><strong>Live tracking:</strong> Socket.IO rooms per order broadcast status changes and driver positions in real time, with ownership-checked joins so a customer only ever sees their own order.</li>
-        <li><strong>Zones &amp; ratings:</strong> the delivery address must fall inside a delivery zone or the order is rejected with a clear message; one rating per delivered order, updating the restaurant&rsquo;s and the driver&rsquo;s averages.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/food-delivery.git
-cd food-delivery
-npm install
-npm start   <span class="c"># → http://localhost:3000 (order) · /driver (driver app) · /manage (admin)</span>
-npm run verify   <span class="c"># 62 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo logins (demo only): admin <code>admin / 1234</code> &middot; restaurant <code>restaurant / 2222</code> &middot; driver <code>driver / 3333</code> &middot; customer <code>customer / 1111</code></p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/food-delivery" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-
-    <article class="project">
-      <h3>LUMIÈRE — Luxury 3D Product Store <span class="ar">«متجر منتجات فاخرة ثلاثية الأبعاد»</span></h3>
-      <div class="meta">Full-stack web app &middot; Node.js + Express + SQLite + Three.js &middot; 56/56 automated checks</div>
-      <p class="desc">A dark-luxury Arabic RTL storefront for 8 premium products, each with real photography and an interactive procedural 3D model you can rotate, zoom, recolor live and relight — the 3D watch runs on real time and the lamp actually lights up. Ten pages: cinematic home, live-filter catalog, product page, cart drawer, checkout, wishlist, compare, order tracking and an admin dashboard with revenue charts.</p>
-
-      <div class="chips">
-        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-        <span class="chip">Three.js</span><span class="chip">WebGL</span><span class="chip">REST API</span>
-      </div>
-
-      <h4>Key features</h4>
-      <ul class="features">
-        <li><strong>Interactive 3D:</strong> geometry-built models with orbit controls, auto-rotate, 4 live color variants and 3 lighting presets (studio / sunset / noir) on a gold display pedestal with soft shadows.</li>
-        <li><strong>Rich catalog:</strong> instant search, category filters, price-range slider, 6 sort orders, quick-view modal with its own 3D viewer, wishlist and 3-way product comparison.</li>
-        <li><strong>Real commerce logic:</strong> server-side pricing from the database (promo codes, shipping, 14% tax), atomic stock deduction that prevents overselling even with duplicate cart lines, Egyptian phone validation.</li>
-        <li><strong>Admin dashboard:</strong> KPI counters, 14-day revenue chart, revenue by category, low-stock alerts, order status and price/stock management.</li>
-        <li><strong>Design:</strong> charcoal-and-gold glassmorphism, IBM Plex Sans Arabic, dark/light themes, scroll-reveal animations, toasts and skeleton loaders — fully offline after install.</li>
-      </ul>
-
-      <h4>How to run</h4>
-      <div class="run"><pre>git clone https://github.com/ahmedmaghrabyelgendy/lumiere-3d-store.git
-cd lumiere-3d-store
-npm install
-npm start   <span class="c"># → http://localhost:3000 (store) · /admin (dashboard)</span>
-npm run verify   <span class="c"># 56 automated checks</span></pre></div>
-
-      <p class="demo-logins">Demo login (demo only): admin <code>admin / 1234</code> &middot; promo codes <code>AHMED10</code> (10%) &middot; <code>LUXE20</code> (20%)</p>
-
-      <a class="btn" href="https://github.com/ahmedmaghrabyelgendy/lumiere-3d-store" target="_blank" rel="noopener">View on GitHub</a>
-    </article>
-  </div>
-</section>
-
-<section id="video">
-  <div class="wrap">
-    <h2>Video Work</h2>
-    <p class="sub">Motion graphics and explainer video — sample work.</p>
-
-    <article class="project">
-      <h3>How Insulation Actually Works</h3>
-      <div class="meta">Vox-style explainer sample &middot; 2:02 &middot; 1280&times;720 &middot; Remotion + AI-generated footage</div>
-      <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1p9KcqIxo7TRhwP30EkpNeR_HUR-EItxJ/preview" allow="autoplay; fullscreen" allowfullscreen title="How Insulation Actually Works — explainer sample"></iframe></div>
-      <p class="desc">A two-minute Vox-style educational explainer made as a sample for a US insulation company: how insulation slows heat through trapped still air, the three main types — fiberglass batts, spray foam and blown-in cellulose — what R-value measures, and the U.S. Department of Energy&rsquo;s ~15% heating and cooling saving. Footage-first with motion throughout, and every installation step verified against real contractor practice (batt cutting, foam application, drywall over trimmed foam).</p>
-
-      <div class="chips">
-        <span class="chip">Remotion</span><span class="chip">Motion Graphics</span><span class="chip">Video Editing</span>
-        <span class="chip">Explainer Video</span><span class="chip">FFmpeg</span><span class="chip">AI-generated footage</span>
-      </div>
-
-      <p class="note">Sample produced for a client proposal; narration is AI voiceover.</p>
-
-      <a class="btn" href="https://drive.google.com/file/d/1p9KcqIxo7TRhwP30EkpNeR_HUR-EItxJ/view?usp=drivesdk" target="_blank" rel="noopener">Watch on Google Drive</a>
-    </article>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <p class="sub">What I use to build and ship these systems.</p>
-    <div class="skill-chips">
-      <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
-      <span class="chip">Socket.IO</span><span class="chip">Leaflet</span><span class="chip">pdfkit</span>
-      <span class="chip">Tesseract.js</span><span class="chip">REST APIs</span><span class="chip">Offline-first sync</span>
-      <span class="chip">RBAC</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span>
-      <span class="chip">Git / GitHub</span>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Let&rsquo;s work together</h2>
-    <p>Available for freelance projects on Upwork, Freelancer &amp; Khamsat.</p>
-    <p class="mail"><a href="mailto:ahmedmaghrabyelgendy@gmail.com">ahmedmaghrabyelgendy@gmail.com</a></p>
-    <p><a href="https://github.com/ahmedmaghrabyelgendy" target="_blank" rel="noopener">github.com/ahmedmaghrabyelgendy</a></p>
-  </div>
-</section>
-
-<footer>&copy; 2026 Ahmed Maghraby. All projects are original work.</footer>
-
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>أحمد مغربي — أعمال نهائية فقط، وعينات Concept متعلمة كده صراحة.</footer>
+<script>
+const DRIVE=id=>`https://drive.google.com/file/d/${id}/preview`;
+const SECTIONS=[
+{id:"motion",ar:"موشن كانفا بصوت عربي",en:"Canva Motion + Arabic Voice",works:[
+ {t:"عينة موشن عمودي معتمدة",d:"4 مشاهد عربية، حركة هادية وانتقالات تلاشي. Concept.",badge:"معتمدة",drive:"1pSVS93dSoy1aBTUJzC5KrAUBpbmYj3zq"},
+ {t:"إزاي التكييف بيشتغل؟",d:"شرح موشن بالمصري مع كابشنز متزامنة.",drive:"16x_yyTVkRHl34X_T7asIbqo8vmY7Zf7e"},
+ {t:"الطاقة الشمسية",d:"شرح موشن بالمصري.",drive:"1Vzu_pw_4A9xvPpR4py9tjmke5Q3ONpgn"},
+ {t:"دورة المياه",d:"شرح موشن بالمصري.",drive:"1YIOYexg14shyug-8_gncGHHpFMUsEBa3"},
+ {t:"البطارية",d:"شرح موشن بالمصري.",drive:"1xhCt-5Mk4hO6GisHHouKv9aNi5Mjwqgp"},
+ {t:"الألياف الضوئية",d:"شرح موشن بالمصري.",drive:"10t2BaV7HTd3Y1tqknMew3mo0EbkqSFyh"}]},
+{id:"editing",ar:"مونتاج وريلز",en:"Editing & Reels",works:[
+ {t:"عينة ريلز عمودي",d:"مونتاج ريلز 1080×1920 بجودة التسليم. Concept.",drive:"1lUQCZfJCdHHgVymT1nirLcBL3RGULdze"},
+ {t:"عينة موشن واجهات",d:"تحريك عناصر واجهة لاختبار عميل. Concept.",drive:"1qTE8bZyLvxuD4pbLZTtooLSClYeOLo1F"}]},
+{id:"scripts",ar:"سكربت وبرومبت",en:"Scripts & Prompts",works:[
+ {t:"برومبتات رعاية صحية",d:"حزمة برومبتات معتمدة كعينة. Concept.",badge:"معتمدة"},
+ {t:"سكربتات قصص قصيرة",d:"هوك في أول ثواني ونهاية مفاجئة، 6–10 دقائق للقصص الطويلة."}]},
+{id:"sites",ar:"مواقع ومتاجر",en:"Websites & Stores",works:[
+ {t:"دار الرجل",d:"متجر ملابس رجالي، 7 أقسام و24 منتج، كل قسم صفحة لوحده.",badge:"معتمد"},
+ {t:"مخزن النخيل — سلة",d:"متجر عينة معتمد. Concept.",badge:"معتمد"}]},
+{id:"vibe",ar:"فيب كودينج",en:"Vibe Coding",works:[
+ {t:"منصة أحمد الإبداعية",d:"البورتفوليو نفسه: أقسام منفصلة وفيديوهات تتشغل جوه الموقع."}]},
+{id:"systems",ar:"برمجة وأنظمة",en:"Programming & Systems",works:[
+ {t:"استرجاع الدومين وتأمين الاستضافة",d:"صفحة تفاعلية بقائمة فحص، من غير بيانات حقيقية. Concept."},
+ {t:"أنظمة أعمال",d:"أنظمة بعمق وصفحات كتير وتفاعلات مختلفة، عربي RTL كامل."}]}
+];
+let lang="ar";
+function render(){
+ const nav=document.getElementById("nav"),main=document.getElementById("main");
+ nav.innerHTML=SECTIONS.map((s,i)=>`<button data-i="${i}" class="${i==0?'on':''}">${s[lang]}</button>`).join("")
+  +`<button class="lang" id="langBtn">${lang=="ar"?"EN":"عربي"}</button>`;
+ main.innerHTML=SECTIONS.map((s,i)=>`<section class="${i==0?'on':''}"><div class="grid">${
+  s.works.map(w=>`<article class="work">${w.badge?`<span class="badge">${w.badge}</span>`:""}
+   <h3>${w.t}</h3><p>${w.d}</p>
+   ${w.drive?`<iframe loading="lazy" src="${DRIVE(w.drive)}" allowfullscreen title="${w.t}"></iframe>`:""}
+   ${w.video?`<video controls preload="metadata" src="${w.video}"></video>`:""}
+  </article>`).join("")}</div></section>`).join("");
+ nav.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{
+   nav.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+   main.querySelectorAll("section").forEach((x,j)=>x.classList.toggle("on",j==b.dataset.i));});
+ document.getElementById("langBtn").onclick=()=>{lang=lang=="ar"?"en":"ar";
+   document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";render();};
+}
+render();
+</script>
 </body>
 </html>
